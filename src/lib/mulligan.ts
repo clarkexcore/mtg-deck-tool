@@ -1,5 +1,5 @@
-import type { Card } from './scryfall'
-import { isLand, shuffle } from './stats'
+import type { Card } from "./scryfall";
+import { isLand, shuffle } from "./stats";
 
 /**
  * Results of a simulation.
@@ -7,8 +7,8 @@ import { isLand, shuffle } from './stats'
  * keptAt[6] = how many kept after one mulligan, and so on down to keptAt[0].
  */
 export interface MulliganResult {
-  runs: number
-  keptAt: number[]
+	runs: number;
+	keptAt: number[];
 }
 
 /**
@@ -32,14 +32,20 @@ export interface MulliganResult {
  * `mulligans` = how many times you've already mulliganed (0 on the first hand).
  */
 export function isKeepable(hand: Card[], mulligans: number): boolean {
-  // Delete these two lines when you start. The throw tells the UI you
-  // haven't written this yet; the void line just silences "unused" errors.
-  void hand, mulligans
-  throw new Error('isKeepable is not written yet')
+	// Delete these two lines when you start. The throw tells the UI you
+	// haven't written this yet; the void line just silences "unused" errors.
+	// void hand, mulligans
+	// throw new Error('isKeepable is not written yet')
 
-  // Hint for version 1:
-  // const lands = hand.filter(isLand).length
-  // return lands >= 2 && lands <= 5
+	// Version 1: Keep if it has 2–5 lands.
+	const lands = hand.filter(isLand).length;
+
+	if (lands < 2) {
+		mulligans = mulligans + 1;
+		return false;
+	}
+
+	return lands <= 5;
 }
 
 /**
@@ -61,15 +67,18 @@ export function isKeepable(hand: Card[], mulligans: number): boolean {
  * cards on the bottom. Choosing WHICH cards to bottom (keep the
  * lands you need, ditch the expensive stuff) makes the sim smarter.
  */
-export function simulateMulligans(library: Card[], runs: number): MulliganResult {
-  const keptAt = new Array(8).fill(0)
+export function simulateMulligans(
+	library: Card[],
+	runs: number,
+): MulliganResult {
+	const keptAt = new Array(8).fill(0);
 
-  // Your loop goes here. These stop TypeScript complaining about unused
-  // imports and variables until you use them; delete them when you do.
-  void shuffle
-  void isLand
-  void library
-  isKeepable([], 0)
+	// Your loop goes here. These stop TypeScript complaining about unused
+	// imports and variables until you use them; delete them when you do.
+	void shuffle;
+	void isLand;
+	void library;
+	isKeepable([], 0);
 
-  return { runs, keptAt }
+	return { runs, keptAt };
 }
